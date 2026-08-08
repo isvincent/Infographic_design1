@@ -1,0 +1,83 @@
+/* ==========================================================================
+   InfoGraph Master - 響應式與行動裝置優化檔 (responsive.css)
+   ========================================================================== */
+
+/* 平板與中型螢幕 Media Query (Max-width: 1024px) */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .course-viewer {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-box {
+    grid-template-columns: 1fr;
+  }
+
+  .badge-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 手機螢幕 Media Query (Max-width: 768px) */
+@media (max-width: 768px) {
+  .nav-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .nav-tabs {
+    width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 0.5rem;
+  }
+
+  .nav-link {
+    white-space: nowrap;
+    padding: 0.5rem 0.9rem;
+    font-size: var(--font-sm);
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .hero-title {
+    font-size: var(--font-2xl);
+  }
+
+  .content-display {
+    padding: 1.5rem;
+  }
+
+  .quiz-container {
+    padding: 1.5rem;
+  }
+
+  .badge-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-item {
+    padding: 0.75rem;
+  }
+}
+
+/* 觸控設備點擊優化 */
+@media (pointer: coarse) {
+  .btn, .nav-link, .chapter-btn, .quiz-option-btn {
+    min-height: 48px;
+  }
+}

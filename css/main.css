@@ -1,0 +1,241 @@
+/* ==========================================================================
+   InfoGraph Master - 資訊圖表視覺化設計教學網站
+   主樣式檔 (main.css) - Design System & Modern Vibrant Light Theme
+   ========================================================================== */
+
+:root {
+  /* 品牌配色 - 明亮、活潑、高對比 */
+  --primary-color: #4F46E5;       /* 靛藍 Primary */
+  --primary-light: #EEF2FF;
+  --primary-hover: #4338CA;
+  
+  --secondary-color: #06B6D4;     /* 亮青 Secondary */
+  --secondary-light: #ECFEFF;
+  
+  --accent-pink: #EC4899;        /* 活力粉 Accent */
+  --accent-amber: #F59E0B;       /* 陽光橙 */
+  --accent-emerald: #10B981;     /* 薄荷綠 */
+  --accent-purple: #8B5CF6;      /* 夢幻紫 */
+
+  /* 中性色調 */
+  --bg-gradient: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 50%, #E2E8F0 100%);
+  --card-bg: #FFFFFF;
+  --card-bg-glass: rgba(255, 255, 255, 0.92);
+  --text-main: #1E293B;          /* 深灰主要文字，確保清晰度 */
+  --text-muted: #475569;         /* 次要文字 */
+  --text-light: #64748B;
+  --border-color: #E2E8F0;
+  --border-focus: #818CF8;
+
+  /* 字體大小系統 - 嚴格遵守不要太小之規定 */
+  --font-base: 18px;             /* 預設內文基礎大小 18px */
+  --font-scale: 1;               /* 用於 JS動態調整字體 */
+  
+  --font-xs: calc(14px * var(--font-scale));
+  --font-sm: calc(16px * var(--font-scale));
+  --font-md: calc(18px * var(--font-scale));
+  --font-lg: calc(22px * var(--font-scale));
+  --font-xl: calc(28px * var(--font-scale));
+  --font-2xl: calc(36px * var(--font-scale));
+  --font-3xl: calc(44px * var(--font-scale));
+
+  /* 圓角與陰影 */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 16px -4px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12);
+  --shadow-glow: 0 0 20px rgba(79, 70, 229, 0.25);
+
+  /* 動態轉場 */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* 基礎設定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--font-md);
+  line-height: 1.65;
+  color: var(--text-main);
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* 標題與段落 */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-main);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h1 { font-size: var(--font-3xl); }
+h2 { font-size: var(--font-2xl); }
+h3 { font-size: var(--font-xl); }
+h4 { font-size: var(--font-lg); }
+
+p {
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+/* 通用容器 */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* 漸層標題文字包裝 */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-purple) 50%, var(--accent-pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 按鈕基本樣式 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: var(--font-md);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  user-select: none;
+  outline: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary {
+  background: var(--secondary-light);
+  color: #0E7490;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.btn-secondary:hover {
+  background: #CFFAFE;
+  transform: translateY(-2px);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent-amber), #D97706);
+  color: #FFFFFF;
+}
+
+.btn-accent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.btn-outline:hover {
+  background: var(--primary-light);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.9rem;
+  font-size: var(--font-sm);
+  border-radius: var(--radius-sm);
+}
+
+.btn-lg {
+  padding: 1rem 2rem;
+  font-size: var(--font-lg);
+  border-radius: var(--radius-lg);
+}
+
+/* 卡片容器 */
+.card {
+  background: var(--card-bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* 徽章 Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.75rem;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  border-radius: 9999px;
+}
+
+.badge-primary { background: var(--primary-light); color: var(--primary-color); }
+.badge-success { background: #D1FAE5; color: #047857; }
+.badge-warning { background: #FEF3C7; color: #B45309; }
+.badge-purple  { background: #F3E8FF; color: #6B21A8; }
+
+/* 輔助類別 */
+.text-center { text-align: center; }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-4 { margin-bottom: 2rem; }
+
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-1 { gap: 0.5rem; }
+.gap-2 { gap: 1rem; }
+.gap-3 { gap: 1.5rem; }
+
+.hidden { display: none !important; }

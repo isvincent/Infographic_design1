@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>資訊圖表視覺化設計 - 高中互動教學與實作網</title>
+  <!-- Google Fonts - 繁體中文 Noto Sans TC & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;800;900&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS 樣式檔 -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- 頂部導覽列 Header & Navbar -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#" class="brand-logo">
+        <div class="brand-icon">🎨</div>
+        <div>
+          <span>InfoGraph</span><span class="gradient-text">Master</span>
+          <div style="font-size: 11px; font-weight: normal; color: var(--text-muted); line-height: 1;">高中資訊圖表視覺化設計網</div>
+        </div>
+      </a>
+
+      <!-- 導覽頁籤 -->
+      <ul class="nav-tabs">
+        <li><button class="nav-link active" data-tab="tab-home">📖 教學單元</button></li>
+        <li><button class="nav-link" data-tab="tab-workshop">✏️ DIY 互動演練</button></li>
+        <li><button class="nav-link" data-tab="tab-quiz">📝 線上測驗區</button></li>
+        <li><button class="nav-link" data-tab="tab-portfolio">🎓 學習歷程紀錄</button></li>
+      </ul>
+
+      <!-- 輔助操作按鈕組 -->
+      <div class="header-actions">
+        <button id="btn-font-toggle" class="icon-btn" title="切換字體大小 (不要太小)">🅰️</button>
+        <button id="btn-sound-toggle" class="icon-btn active" title="開關互動音效">🔊</button>
+        <button id="btn-word-export" class="btn btn-sm btn-primary" title="將課程與歷程下載為 Word .docx 檔案">
+          📄 下載 Word 講義
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="container" style="flex: 1; padding-top: 1.5rem; padding-bottom: 3rem;">
+
+    <!-- TAB 1: 教學單元與簡報導覽區 -->
+    <section id="tab-home" class="tab-content">
+      
+      <!-- Hero Banner -->
+      <div class="hero-banner card">
+        <div class="hero-grid">
+          <div>
+            <div class="badge badge-primary mb-2">高中視覺傳達與資訊圖表課程</div>
+            <h1 class="hero-title">將生硬數據變成<br><span class="gradient-text">會說話的視覺藝術</span></h1>
+            <p class="hero-subtitle">資訊圖表 (Infographics) = 數據 (Data) + 故事 (Story) + 設計 (Design)。專為高中師生打造的視覺化互動自學網站。</p>
+            <div class="flex gap-2" style="flex-wrap: wrap;">
+              <button class="btn btn-primary btn-lg" onclick="document.querySelector('.sidebar-nav').scrollIntoView({behavior: 'smooth'})">開始學習單元 ➔</button>
+              <button class="btn btn-secondary btn-lg" onclick="document.querySelector('[data-tab=tab-workshop]').click()">進入 DIY 演練區 🎨</button>
+            </div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 120px; animation: float 3s ease-in-out infinite;">📊</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四大單元速覽卡 -->
+      <h2 class="mb-2">📚 課程四大的核心單元</h2>
+      <div class="module-grid">
+        <div class="card module-card">
+          <div class="module-icon">💡</div>
+          <h3>單元一：什麼是資訊圖表？</h3>
+          <p style="font-size: 0.9em; color: var(--text-muted);">了解黃金三角公式、人類大腦處理圖像的快 60,000 倍秘密。</p>
+        </div>
+        <div class="card module-card">
+          <div class="module-icon">📈</div>
+          <h3>單元二：五大經典圖表類型</h3>
+          <p style="font-size: 0.9em; color: var(--text-muted);">統計圖、流程圖、階層圖、地圖與對比圖的選用策略。</p>
+        </div>
+        <div class="card module-card">
+          <div class="module-icon">🎨</div>
+          <h3>單元三：色彩與字型視覺魔法</h3>
+          <p style="font-size: 0.9em; color: var(--text-muted);">60-30-10 配色黃金原則與字型階層設定。</p>
+        </div>
+        <div class="card module-card">
+          <div class="module-icon">📐</div>
+          <h3>單元四：排版動線與視覺引導</h3>
+          <p style="font-size: 0.9em; color: var(--text-muted);">Z型/F型視線動線、親密性原則與留白藝術。</p>
+        </div>
+      </div>
+
+      <!-- 章節內容閱讀視圖 (Course Viewer) -->
+      <h2 class="mb-2">📖 教師教學簡報 / 學生自學閱覽</h2>
+      <div class="course-viewer">
+        <aside class="sidebar-nav">
+          <h4 class="mb-2">章節目錄 (Menu)</h4>
+          <div id="chapter-menu-list" class="chapter-menu">
+            <!-- 動態注入章節按鈕 -->
+          </div>
+        </aside>
+
+        <article id="course-content-display" class="content-display">
+          <!-- 呈現章節內容 -->
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: DIY 互動演練工作坊 (Infographic Studio) -->
+    <section id="tab-workshop" class="tab-content hidden">
+      <div class="card mb-4" style="background: linear-gradient(135deg, #EEF2FF, #ECFEFF);">
+        <h2>✏️ DIY 資訊圖表創作演練編輯器</h2>
+        <p style="margin: 0; color: var(--text-muted);">選擇你的題目主題，調整配色與圖表樣式，演練如何將數據即時轉換為高質感的視覺資訊圖表！</p>
+      </div>
+
+      <div class="studio-grid">
+        <!-- 控制面板 -->
+        <div class="studio-controls card">
+          <h3 class="mb-3">🛠️ 演練參數設定</h3>
+          
+          <div class="control-group">
+            <label class="control-label">1. 圖表標題 (Title)</label>
+            <input type="text" id="studio-title" class="form-input" value="高中生每日讀書與娛樂時間分配">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">2. 選擇圖表類型 (Chart Type)</label>
+            <select id="studio-type" class="form-select">
+              <option value="bar">📊 長條圖 (Bar Chart)</option>
+              <option value="donut">🍩 環形圖 (Donut Chart)</option>
+              <option value="cards">💳 數據指標卡 (Metric Cards)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">3. 選擇主題配色 (60-30-10)</label>
+            <select id="studio-theme" class="form-select">
+              <option value="indigo">💜 靛藍典雅 (Indigo)</option>
+              <option value="pink">💖 活力粉紅 (Vibrant Pink)</option>
+              <option value="cyan">🩵 極光青綠 (Aurora Cyan)</option>
+              <option value="amber">💛 陽光暖橙 (Amber Gold)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">4. 數據標籤 (用逗號隔開)</label>
+            <input type="text" id="studio-labels" class="form-input" value="上課學習,自主複習,社團運動,休閒娛樂">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">5. 數據數值 (用逗號隔開)</label>
+            <input type="text" id="studio-values" class="form-input" value="7, 3, 2, 2.5">
+          </div>
+
+          <button id="studio-download-btn" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+            📸 下載作品圖檔 (.png)
+          </button>
+        </div>
+
+        <!-- 即時預覽畫布 -->
+        <div class="studio-preview">
+          <div class="chart-canvas-container">
+            <canvas id="studio-canvas" width="600" height="420"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 線上測驗區 -->
+    <section id="tab-quiz" class="tab-content hidden">
+      <div class="quiz-container" id="quiz-card-content">
+        <!-- 動態渲染測驗內容 -->
+      </div>
+    </section>
+
+    <!-- TAB 4: 學習歷程紀錄儀表板 -->
+    <section id="tab-portfolio" class="tab-content hidden">
+      <div class="card mb-4" style="background: linear-gradient(135deg, #F3E8FF, #FCE7F3);">
+        <h2>🎓 個人學習歷程檔案與榮譽榜</h2>
+        <p style="margin: 0; color: var(--text-muted);">即時記錄您的研讀進度、演練紀錄、測驗成績與獲得徽章。可下載學習歷程 JSON 數據與 Word 報告。</p>
+      </div>
+
+      <div class="portfolio-grid">
+        <!-- 學生基本資訊卡 -->
+        <div class="card">
+          <h3>👤 學生基本資料</h3>
+          <div class="control-group mt-2">
+            <label class="control-label">學生姓名 / 班級代碼</label>
+            <input type="text" id="portfolio-student-name" class="form-input" value="高中自學者">
+          </div>
+          <div class="mt-3">
+            <button id="portfolio-download-json-btn" class="btn btn-secondary btn-sm">💾 下載歷程數據 (JSON)</button>
+          </div>
+        </div>
+
+        <!-- 研讀進度統計 -->
+        <div class="card">
+          <h3>📊 學習統計數據</h3>
+          <ul style="list-style: none; margin-top: 1rem; line-height: 2;">
+            <li>📖 研讀章節進度：<strong id="portfolio-ch-count" style="color: var(--primary-color);">0 / 4</strong></li>
+            <li>✏️ DIY 演練次數：<strong id="portfolio-workshop-count" style="color: var(--secondary-color);">0 次</strong></li>
+            <li>📝 測驗平均成績：<strong id="portfolio-quiz-avg" style="color: var(--accent-pink);">尚未測驗</strong></li>
+            <li>⏱️ 累積學習時間：<strong id="portfolio-study-time" style="color: var(--accent-amber);">0 分鐘</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 解鎖徽章榮譽牆 -->
+      <div class="card mt-4">
+        <h3>🏅 榮譽徽章解鎖牆 (Badges)</h3>
+        <div id="portfolio-badges" class="badge-grid">
+          <!-- 徽章列表動態渲染 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 Footer -->
+  <footer style="background: #FFFFFF; border-top: 1px solid var(--border-color); padding: 1.5rem 0; text-align: center; font-size: var(--font-sm); color: var(--text-muted);">
+    <div class="container">
+      <p>InfoGraph Master 資訊圖表視覺化設計教學網站 &copy; 2026 | 專為高中師生視覺化教學與自學打造</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript 模組載入 -->
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/course-data.js"></script>
+  <script src="js/infographic-maker.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/word-export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
